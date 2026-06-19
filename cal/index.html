@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+
+    <style> 
+body {
+    background: #1e1e1e;
+    font-family: Arial, sans-serif;
+}
+
+
+.calculator {
+    width: 260px;
+    margin: 80px auto;
+    background: #2c2c2c;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.5);
+}
+
+.display {
+    width: 100%;
+    height: 50px;
+    margin-bottom: 10px;
+    text-align: right;
+    font-size: 22px;
+    padding: 5px;
+    border: none;
+    border-radius: 6px;
+    background: #1e1e1e;
+    color: white;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+button {
+    height: 50px;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    background: #444;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #666;
+}
+
+.equal {
+    background: #ff9500;
+}
+
+.equal:hover {
+    background: #e08900;
+}
+
+.plus, button:nth-child(4n) {
+    background: #ff9500;
+}
+
+.plus:hover {
+    background: #e08900;
+}
+
+
+.title {
+    color: white;
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #ccc;
+}
+
+    </style>
+
+</head>
+<body>
+    
+    <div class = "calculator">
+        <h2 class ="title"> Simple Calculator </h2>
+        <input type = "text" class="display"/>
+       
+       <div class = "buttons"> 
+        <button> 7 </button>
+        <button> 8 </button>
+        <button> 9 </button>
+        <button> / </button>
+
+        <button> 4 </button>
+        <button> 5 </button>
+        <button> 6 </button>
+        <button> * </button>
+
+        <button> 3 </button>
+        <button> 2 </button>
+        <button> 1 </button>
+        <button> - </button>
+
+        <button> 0 </button>
+        <button> . </button>
+        <button> C </button> 
+        <button> ← </button>
+
+        <button class="equal"> = </button>
+        <button class="plus"> + </button>
+     </div>
+
+    </div>
+
+
+<script>
+let display = document.querySelector(".display");
+let buttons = document.querySelectorAll("button");
+
+function handleInput(value) {
+    let operators = ["+", "-", "*", "/"];
+    let lastChar = display.value.slice(-1);
+
+    if (value === "C") {
+        display.value = "";
+    }
+    else if (value === "=") {
+        try {
+            display.value = Function("return " + display.value)();
+        } catch {
+            display.value = "Error";
+        }
+    }
+    else if (value === "←") {
+        display.value = display.value.slice(0, -1);
+    }
+    else if (value === ".") {
+        let parts = display.value.split(/[\+\-\*\/]/);
+        let lastNumber = parts[parts.length - 1];
+
+        if (lastNumber.includes(".")) return;
+
+        display.value += value;
+    }
+    else {
+        if (operators.includes(value)) {
+            if (display.value === "" || operators.includes(lastChar)) return;
+        }
+
+        display.value += value;
+    }
+}
+
+// Button clicks
+buttons.forEach(button => {
+    button.addEventListener("click", function () {
+        handleInput(this.innerText.trim());
+    });
+});
+
+// Keyboard input
+document.addEventListener("keydown", function (event) {
+    let key = event.key;
+
+    if ("0123456789+-*/.".includes(key)) {
+        handleInput(key);
+    }
+    else if (key === "Enter") {
+        handleInput("=");
+    }
+    else if (key === "Backspace") {
+        handleInput("←");
+    }
+    else if (key === "Escape") {
+        handleInput("C");
+    }
+});
+</script>
+
+
+</body>
+
+
+
+</html>
